@@ -26,7 +26,7 @@
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
   <style>
     :root{
       --ink:#14203A;
@@ -84,6 +84,8 @@
     }
     .nav-cta:hover{background:var(--ink);color:#fff}
     .nav-right{display:flex;align-items:center;gap:18px}
+    .nav-link{font-family:"IBM Plex Mono",monospace;font-size:.86rem;color:var(--muted);text-decoration:none;transition:color .18s}
+    .nav-link:hover{color:var(--ink)}
     .lang{display:flex;align-items:center;gap:7px;font-family:"IBM Plex Mono",monospace;font-size:.82rem;letter-spacing:.04em}
     .lang a{color:var(--muted);text-decoration:none;transition:color .18s}
     .lang a:hover{color:var(--ink)}
@@ -104,6 +106,7 @@
       background:var(--accent);border-radius:2px;
     }
     .lede{font-size:1.18rem;color:var(--muted);max-width:54ch;margin-bottom:36px}
+    .lede strong{font-weight:600;color:var(--ink)}
     .cta-row{display:flex;align-items:center;gap:26px;flex-wrap:wrap}
     .btn{
       font-family:"IBM Plex Mono",monospace;font-size:.95rem;font-weight:500;
@@ -112,7 +115,8 @@
       transition:transform .18s,box-shadow .18s;
     }
     .btn:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(203,58,46,.30)}
-    .cred{font-family:"IBM Plex Mono",monospace;font-size:.84rem;color:var(--muted);line-height:1.7}
+    .btn-ghost{background:transparent;color:var(--ink);border-color:var(--ink);transition:transform .18s,box-shadow .18s,background .18s,color .18s}
+    .btn-ghost:hover{background:var(--ink);color:#fff;box-shadow:0 10px 24px rgba(20,32,58,.18)}
 
     /* increment signature */
     .increment{
@@ -132,10 +136,12 @@
 
     /* services */
     .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
-    .card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:30px 26px}
+    .card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:30px 26px;display:flex;flex-direction:column}
     .card .idx{font-family:"IBM Plex Mono",monospace;font-size:.8rem;color:var(--accent);margin-bottom:18px}
     .card h3{font-family:"Space Grotesk",sans-serif;font-weight:500;font-size:1.22rem;margin-bottom:10px}
     .card p{color:var(--muted);font-size:.98rem}
+    .card .more{margin-top:auto;padding-top:20px;font-family:"IBM Plex Mono",monospace;font-size:.86rem;font-weight:500;color:var(--accent);text-decoration:none}
+    .card .more:hover{text-decoration:underline;text-underline-offset:3px}
 
     /* why — inverted */
     .why{background:var(--navy);color:#fff;border-top:none}
@@ -173,6 +179,7 @@
 
     @media (max-width:760px){
       .grid,.why .grid{grid-template-columns:1fr}
+      .nav-link{display:none}
       .hero{padding:72px 0 64px}
       section{padding:60px 0}
     }
@@ -203,6 +210,7 @@
           <span class="sep">/</span>
           <span class="cur" aria-current="true">FR</span>
         </div>
+        <a class="nav-link" href="#methode">Comment on travaille</a>
         <a class="nav-cta" href="#contact">Nous contacter</a>
       </div>
     </div>
@@ -210,12 +218,12 @@
 
   <header class="hero" id="top">
     <div class="wrap">
-      <p class="eyebrow">ia · automatisation · logiciel sur mesure</p>
+      <p class="eyebrow">Intégrateur IA · Monaco &amp; Remote</p>
       <h1>Des solutions IA pour les PME. De la conception à la <span class="ship">livraison</span>.</h1>
-      <p class="lede">Nous aidons les PME à transformer l'IA, d'un mot à la mode en outils que leurs équipes utilisent vraiment. Stratégie, réalisation full-stack et livraison clé en main.</p>
+      <p class="lede">Nous intégrons l'IA au cœur de vos process métier, <strong>et nous sommes rémunérés sur ce qu'elle vous fait gagner.</strong></p>
       <div class="cta-row">
         <a class="btn" href="#contact">Nous contacter</a>
-        <span class="cred">Monaco &amp; Remote</span>
+        <a class="btn btn-ghost" href="#methode">Comment on travaille</a>
       </div>
       <div class="increment">
         <b>10</b><span class="arrow">→</span><b>11</b>
@@ -245,6 +253,33 @@
           <div class="idx">03</div>
           <h3>Projets IA</h3>
           <p>Agents, automatisation et applications sur mesure, menés du prototype à un produit robuste et documenté sur lequel votre équipe peut compter.</p>
+          <a class="more" href="#methode">Payé sur les gains →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="methode">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <p class="eyebrow">Projets IA · comment on travaille</p>
+        <h2>Vous payez pour des résultats, pas pour des jours/homme.</h2>
+      </div>
+      <div class="grid">
+        <div class="card reveal">
+          <div class="idx">On mesure</div>
+          <h3>Un point de départ chiffré</h3>
+          <p>Temps passé par dossier, coûts, logiciels payés : on établit la référence avec vous, avant d'écrire une ligne de code.</p>
+        </div>
+        <div class="card reveal">
+          <div class="idx">On intègre</div>
+          <h3>L'IA dans vos process</h3>
+          <p>Agents, Claude Code, automatisations : branchés sur vos outils et vos habitudes, pas l'inverse.</p>
+        </div>
+        <div class="card reveal">
+          <div class="idx">On partage</div>
+          <h3>Une rémunération alignée</h3>
+          <p>Un forfait de démarrage, puis une part des gains mesurés, sur une durée définie à l'avance.</p>
         </div>
       </div>
     </div>
@@ -254,12 +289,12 @@
     <div class="wrap">
       <div class="section-head reveal">
         <p class="eyebrow">pourquoi 10to11</p>
-        <h2>Une petite équipe qui livre, pas juste des slides.</h2>
+        <h2>Du concret qui tourne, pas juste des slides.</h2>
       </div>
       <div class="grid">
         <div class="item reveal">
-          <h3>Nous nous concentrons sur la livraison</h3>
-          <p>Une équipe dédiée sur chaque projet, impliquée du premier appel jusqu'à la mise en production. Vous savez toujours qui construit quoi.</p>
+          <h3>Un interlocuteur unique</h3>
+          <p>Impliqué sur chaque projet, du premier appel jusqu'à la mise en production. Vous savez toujours qui construit quoi.</p>
         </div>
         <div class="item reveal">
           <h3>Conçu pour durer</h3>
@@ -277,7 +312,7 @@
     <div class="wrap">
       <p class="eyebrow reveal">parlons-en</p>
       <a class="mailto" href="mailto:hello@10to11.tech">hello@10to11.tech</a>
-      <p class="reveal">Un projet en tête, ou simplement envie d'y réfléchir à voix haute&nbsp;? Écrivez-nous, nous reviendrons vers vous rapidement.</p>
+      <p class="reveal">Dites-nous quel process vous coûte le plus de temps. On regarde ensemble ce qu'on peut y gagner.</p>
       <p class="place reveal">Monaco / Remote</p>
     </div>
   </section>

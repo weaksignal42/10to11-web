@@ -26,7 +26,7 @@
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
   <style>
     :root{
       --ink:#14203A;
@@ -84,6 +84,8 @@
     }
     .nav-cta:hover{background:var(--ink);color:#fff}
     .nav-right{display:flex;align-items:center;gap:18px}
+    .nav-link{font-family:"IBM Plex Mono",monospace;font-size:.86rem;color:var(--muted);text-decoration:none;transition:color .18s}
+    .nav-link:hover{color:var(--ink)}
     .lang{display:flex;align-items:center;gap:7px;font-family:"IBM Plex Mono",monospace;font-size:.82rem;letter-spacing:.04em}
     .lang a{color:var(--muted);text-decoration:none;transition:color .18s}
     .lang a:hover{color:var(--ink)}
@@ -104,6 +106,7 @@
       background:var(--accent);border-radius:2px;
     }
     .lede{font-size:1.18rem;color:var(--muted);max-width:54ch;margin-bottom:36px}
+    .lede strong{font-weight:600;color:var(--ink)}
     .cta-row{display:flex;align-items:center;gap:26px;flex-wrap:wrap}
     .btn{
       font-family:"IBM Plex Mono",monospace;font-size:.95rem;font-weight:500;
@@ -112,7 +115,8 @@
       transition:transform .18s,box-shadow .18s;
     }
     .btn:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(203,58,46,.30)}
-    .cred{font-family:"IBM Plex Mono",monospace;font-size:.84rem;color:var(--muted);line-height:1.7}
+    .btn-ghost{background:transparent;color:var(--ink);border-color:var(--ink);transition:transform .18s,box-shadow .18s,background .18s,color .18s}
+    .btn-ghost:hover{background:var(--ink);color:#fff;box-shadow:0 10px 24px rgba(20,32,58,.18)}
 
     /* increment signature */
     .increment{
@@ -132,10 +136,12 @@
 
     /* services */
     .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
-    .card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:30px 26px}
+    .card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:30px 26px;display:flex;flex-direction:column}
     .card .idx{font-family:"IBM Plex Mono",monospace;font-size:.8rem;color:var(--accent);margin-bottom:18px}
     .card h3{font-family:"Space Grotesk",sans-serif;font-weight:500;font-size:1.22rem;margin-bottom:10px}
     .card p{color:var(--muted);font-size:.98rem}
+    .card .more{margin-top:auto;padding-top:20px;font-family:"IBM Plex Mono",monospace;font-size:.86rem;font-weight:500;color:var(--accent);text-decoration:none}
+    .card .more:hover{text-decoration:underline;text-underline-offset:3px}
 
     /* why — inverted */
     .why{background:var(--navy);color:#fff;border-top:none}
@@ -173,6 +179,7 @@
 
     @media (max-width:760px){
       .grid,.why .grid{grid-template-columns:1fr}
+      .nav-link{display:none}
       .hero{padding:72px 0 64px}
       section{padding:60px 0}
     }
@@ -203,6 +210,7 @@
           <span class="sep">/</span>
           <a href="/" hreflang="fr" lang="fr">FR</a>
         </div>
+        <a class="nav-link" href="#methode">How we work</a>
         <a class="nav-cta" href="#contact">Get in touch</a>
       </div>
     </div>
@@ -210,12 +218,12 @@
 
   <header class="hero" id="top">
     <div class="wrap">
-      <p class="eyebrow">ai · automation · custom software</p>
+      <p class="eyebrow">Forward Deployed Engineer · Monaco &amp; Remote</p>
       <h1>AI solutions for SMEs. Designed, built and <span class="ship">shipped</span>.</h1>
-      <p class="lede">We help small and mid-sized companies turn AI from a buzzword into tools their teams actually use. Strategy, full-stack delivery, and a habit of finishing what we start.</p>
+      <p class="lede">We embed AI at the core of your business processes, <strong>and we get paid on the gains it delivers.</strong></p>
       <div class="cta-row">
         <a class="btn" href="#contact">Get in touch</a>
-        <span class="cred">Monaco &amp; remote</span>
+        <a class="btn btn-ghost" href="#methode">How we work</a>
       </div>
       <div class="increment">
         <b>10</b><span class="arrow">→</span><b>11</b>
@@ -245,6 +253,33 @@
           <div class="idx">03</div>
           <h3>AI projects</h3>
           <p>Agents, automation, and custom applications, taken from prototype to a robust, documented product your team can rely on.</p>
+          <a class="more" href="#methode">Paid on results →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="methode">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <p class="eyebrow">AI projects · how we work</p>
+        <h2>You pay for results, not for man-days.</h2>
+      </div>
+      <div class="grid">
+        <div class="card reveal">
+          <div class="idx">We measure</div>
+          <h3>A quantified baseline</h3>
+          <p>Time per case, costs, software subscriptions: we set the baseline with you before writing a single line of code.</p>
+        </div>
+        <div class="card reveal">
+          <div class="idx">We integrate</div>
+          <h3>AI inside your processes</h3>
+          <p>Agents, Claude Code, automations: plugged into your tools and habits, not the other way round.</p>
+        </div>
+        <div class="card reveal">
+          <div class="idx">We share</div>
+          <h3>Aligned pricing</h3>
+          <p>A kick-off fee, then a share of the measured gains, over a period agreed upfront.</p>
         </div>
       </div>
     </div>
@@ -254,12 +289,12 @@
     <div class="wrap">
       <div class="section-head reveal">
         <p class="eyebrow">why 10to11</p>
-        <h2>A small team that delivers, not a deck that promises.</h2>
+        <h2>Real things that run, not just slides.</h2>
       </div>
       <div class="grid">
         <div class="item reveal">
-          <h3>People who deliver</h3>
-          <p>A dedicated team on every project, involved from the first call through to shipping. You always know who is building what.</p>
+          <h3>A single point of contact</h3>
+          <p>Involved in every project, from the first call through to shipping. You always know who is building what.</p>
         </div>
         <div class="item reveal">
           <h3>Built to last</h3>
@@ -277,7 +312,7 @@
     <div class="wrap">
       <p class="eyebrow reveal">get in touch</p>
       <a class="mailto" href="mailto:hello@10to11.tech">hello@10to11.tech</a>
-      <p class="reveal">Have a project in mind, or just want to think one through? Drop us a line and we will get back to you quickly.</p>
+      <p class="reveal">Tell us which process costs you the most time. We'll look together at what you could gain.</p>
       <p class="place reveal">Monaco / Remote</p>
     </div>
   </section>
